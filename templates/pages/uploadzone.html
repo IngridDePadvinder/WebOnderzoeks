@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Uploadzone{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="mb-4 text-center">📄 Project Uploaden</h2>
+
+        {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+        {% if success %}
+            <div class="alert alert-success">{{ success }}</div>
+        {% endif %}
+
+        <!-- Klas dropdown -->
+        <form method="get" class="mb-4">
+            <label class="form-label">Kies je klas</label>
+            <select name="klas" class="form-select" onchange="this.form.submit()">
+                <option value="">-- kies klas --</option>
+                {% for klas in klassen %}
+                    <option value="{{ klas }}" {% if request.GET.klas == klas %}selected{% endif %}>
+                        {{ klas }}
+                    </option>
+                {% endfor %}
+            </select>
+        </form>
+
+        <!-- Project + upload -->
+        {% if projecten %}
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Kies je project</label>
+                <select name="project" class="form-select" required>
+                    <option value="">-- kies project --</option>
+                    {% for project in projecten %}
+                        <option value="{{ project.id }}">
+                            {{ project.Titel }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Upload PDF</label>
+                <input type="file" name="document" class="form-control" accept=".pdf" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">📤 Indienen</button>
+        </form>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<!-- HERO SECTION -->
+<div class="thumbnail-container">
+    <img src="{% static 'images/thumbnail.webp' %}" alt="thumbnail">
+
+    <div class="fade-top"></div>
+    <div class="fade-bottom"></div>
+
+    <div class="overlay">
+        <h1 class="fw-bold mb-4">Eindproject - Wetenschapsbeurs</h1>
+        {% if user.is_authenticated %}
+            <div class="button-group">
+                <a href="{% url 'account' %}" class="btn btn-primary btn-lg me-3 px-5 py-3">Mijn Account</a>
+            </div>
+        {% else %}
+            <div class="button-group">
+                <a href="{% url 'aanmeldenLeerling' %}" class="btn btn-primary btn-lg me-3 px-5 py-3">Ik ben leerling</a>
+                <a href="{% url 'aanmeldenJury' %}" class="btn btn-outline-light btn-lg px-5 py-3">Ik ben jury</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- INFO SECTION -->
+<section class="info-section py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Over de website</h2>
+        <p class="mb-4">Informatie over de website en de onderzoekscompetenties. Deze sectie geeft leerlingen en juryleden een overzicht van wat er verwacht wordt tijdens de wetenschapsbeurs.</p>
+        <h3 class="mb-3">Dag van het evenement</h3>
+        <p>Informatie over de dag: locatie, tijdschema en belangrijke aandachtspunten voor deelnemers en juryleden.</p>
+    </div>
+</section>
+
+{% endblock %}

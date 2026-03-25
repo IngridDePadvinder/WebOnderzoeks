@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Registratie{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h1 class="card-title text-center mb-4">Maak een nieuw account</h1>
+
+                    {% if error %}
+                        <div class="alert alert-danger text-center" role="alert">
+                            {{ error }}
+                        </div>
+                    {% endif %}
+
+                    <form action="" method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="inputUsername" class="form-label">Gebruikersnaam*</label>
+                            <input type="text" class="form-control" name="inputUsername" id="inputUsername">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputPassword" class="form-label">Wachtwoord*</label>
+                            <input type="password" class="form-control" name="inputPassword" id="inputPassword">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Bevestig wachtwoord*</label>
+                            <input type="password" class="form-control" name="confirmPassword" id="confirmPassword">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputFirstName" class="form-label">Voornaam*</label>
+                            <input type="text" class="form-control" name="inputFirstName" id="inputFirstName">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputLastName" class="form-label">Achternaam*</label>
+                            <input type="text" class="form-control" name="inputLastName" id="inputLastName">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputEmail" class="form-label">E-mail*</label>
+                            <input type="email" class="form-control" name="inputEmail" id="inputEmail">
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-success">Registreer nu</button>
+                            <button type="reset" class="btn btn-danger">Leeg formulier</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

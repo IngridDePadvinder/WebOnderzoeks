@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h1 class="card-title mb-4">Welkom, {{ user.username }}</h1>
+                    
+                    {% if user.projecten.count == 0 %}
+                        <p class="lead">Je hebt nog geen project ingediend.</p>
+                        <a href="{% url 'uploadzone' %}" class="btn btn-primary btn-lg">
+                            Upload je project
+                        </a>
+                    {% else %}
+                        <p class="lead">
+                            Je hebt al een project ingediend: 
+                            <strong>{{ user.projecten.first.Titel }}</strong>
+                        </p>
+                        <div class="d-flex justify-content-center gap-2 flex-wrap">
+                            <a href="{% url 'open_pdf' %}" target="_blank" class="btn btn-secondary btn-lg">
+                                Bekijk PDF
+                            </a>
+                            <a href="{% url 'download_pdf' %}" class="btn btn-success btn-lg">
+                                Download PDF
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
